@@ -1,11 +1,11 @@
 from django.contrib import admin
 
-# Из модуля models импортируем модель Category...
+# Из модуля models импортируем
 from .models import Category
 from .models import Location
 from .models import Post
 
-# ...и регистрируем её в админке:
-admin.site.register(Category) 
-admin.site.register(Location) 
-admin.site.register(Post) 
+# регистрируем
+admin.site.register(Category)
+admin.site.register(Location)
+admin.site.register(Post)
