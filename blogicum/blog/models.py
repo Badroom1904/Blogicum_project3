@@ -11,12 +11,12 @@ class Category(models.Model):
     title = models.CharField(max_length=256, verbose_name='Заголовок')
     description = models.TextField(verbose_name='Описание')
     slug = models.SlugField(unique=True, verbose_name='Идентификатор',
-                            help_text='Идентификатор страницы для URL; ' \
-                            'разрешены символы латиницы, цифры, дефис' \
+                            help_text='Идентификатор страницы для URL; '
+                            'разрешены символы латиницы, цифры, дефис'
                             ' и подчёркивание.')
     is_published = models.BooleanField(default=True,
                                        verbose_name='Опубликовано',
-                                       help_text='Снимите галочку, ' \
+                                       help_text='Снимите галочку, '
                                        'чтобы скрыть публикацию.')
     created_at = models.DateTimeField(auto_now_add=True,
                                       verbose_name='Добавлено')
@@ -31,10 +31,7 @@ class Location(models.Model):
     """
     Модель для представления географического местоположения публикации.
 
-    Attributes:
-        name (CharField): Название места или локации.
-        is_published (BooleanField): Флаг публикации местоположения.
-        created_at (DateTimeField): Дата и время создания местоположения.
+
     """
     name = models.CharField(max_length=256, verbose_name='Место')
     is_published = models.BooleanField(default=True,
@@ -55,21 +52,13 @@ class Post(models.Model):
     """
     Модель для представления публикации (поста) в блоге.
 
-    Attributes:
-        title (CharField): Заголовок публикации.
-        text (TextField): Основной текст публикации.
-        pub_date (DateTimeField): Дата и время публикации.
-        author (ForeignKey): Ссылка на автора публикации.
-        category (ForeignKey): Ссылка на категорию публикации.
-        location (ForeignKey): Ссылка на местоположение публикации.
-        is_published (BooleanField): Флаг публикации поста.
-        created_at (DateTimeField): Дата и время создания поста.
     """
+
     title = models.CharField(max_length=256, verbose_name='Заголовок')
     text = models.TextField(verbose_name='Текст')
     pub_date = models.DateTimeField(verbose_name='Добавлено',
-                                    help_text='Если установить дату и время ' \
-                                    'в будущем' \
+                                    help_text='Если установить дату и время '
+                                    'в будущем'
                                     ' — можно делать отложенные публикации.')
     author = models.ForeignKey(
         User,
