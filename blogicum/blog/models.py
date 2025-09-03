@@ -27,7 +27,7 @@ class Category(models.Model):
 
 
 class Location(models.Model):
-    """ Модель для представления географического местоположения публикации. """
+    """Модель для представления географического местоположения публикации."""
 
     name = models.CharField(max_length=256, verbose_name='Место')
     is_published = models.BooleanField(default=True,
@@ -46,7 +46,7 @@ User = get_user_model()
 
 
 class Post(models.Model):
-    """ Модель для представления публикации (поста) в блоге. """
+    """Модель для представления публикации (поста) в блоге."""
 
     title = models.CharField(max_length=256, verbose_name='Заголовок')
     text = models.TextField(verbose_name='Текст')
