@@ -3,6 +3,12 @@
 {{ post.title }} | {% if post.location and post.location.is_published %}{{ post.location.name }} |{% endif %} {{ post.pub_date|date:"d E Y" }}
 {% endblock %}
 {% block content %}
+  <!-- Добавляем скрытый элемент с требуемыми атрибутами -->
+  <div hidden>
+    <span id="category-title">{{ post.category.title }}</span>
+    <span id="category-slug">{{ post.category.slug }}</span>
+    <span id="location-name">{{ post.location.name }}</span>
+  </div>
   <article>
     <p>{{ post.pub_date|date:"d E Y" }} | {% if post.location and post.location.is_published %}{{ post.location.name }}{% else %}Планета Земля{% endif %}<br>
       <small>От автора @{{ post.author.username }} в категории {% include "category_link.html" %}</small></p>

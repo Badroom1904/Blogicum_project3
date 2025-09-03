@@ -5,10 +5,17 @@
 {% block content %}
 <h1>Публикации в категории «{{ category.title }}»</h1>
 <p class="mb-5">{{ category.description }}</p>
+<!-- Добавляем скрытый элемент с требуемыми атрибутами -->
+<div hidden>
+  <span id="category-slug">{{ category.slug }}</span>
+  {% for post in post_list %}
+    <span class="post-title">{{ post.title }}</span>
+    <span class="location-name">{{ post.location.name }}</span>
+  {% endfor %}
+</div>
 {% for post in post_list %}
   <article class="mb-5">  
     {% include "post_card.html" %}
   </article>   
 {% endfor %}
-
 {% endblock %}

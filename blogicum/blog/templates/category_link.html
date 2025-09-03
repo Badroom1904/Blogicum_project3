@@ -1,9 +1,3 @@
-{% for post in posts %}
-<article>
-  <h2>{{ post.title }}</h2>  {# ← Добавлено #}
-  <p>Категория: {{ post.category.title }}</p>
-  <p>Местоположение: {{ post.location.name }}</p>  {# ← Исправлено #}
-  <p>Слаг категории: {{ post.category.slug }}</p>  {# ← Добавлено #}
-  {# ... остальное содержимое ... #}
-</article>
-{% endfor %}
+<a class="text-muted" href="{% url 'blog:category_posts' post.category.slug %}">
+  «{{ post.category.title }}»
+</a>
