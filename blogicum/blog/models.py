@@ -29,7 +29,7 @@ class Category(models.Model):
 class Location(models.Model):
     """Модель для представления географического местоположения публикации."""
 
-    name = models.CharField(max_length=256, verbose_name='Место')
+    name = models.CharField(max_length=256, verbose_name='Название места')
     is_published = models.BooleanField(default=True,
                                        verbose_name='Опубликовано')
     created_at = models.DateTimeField(auto_now_add=True,

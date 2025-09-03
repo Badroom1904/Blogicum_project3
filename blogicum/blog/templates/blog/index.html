@@ -7,14 +7,15 @@
   <h1 class="mb-5">Лента записей</h1>
   
   {% if posts %}
-    {% for post in posts %}  {# post - это отдельный объект из списка posts #}
+    {% for post in posts %}  
       <article class="mb-5 card">
         <div class="card-body">
           <h2 class="card-title">{{ post.title }}</h2>
           <p class="card-text">{{ post.text|truncatewords:30 }}</p>
           <p class="text-muted">
             Опубликовано: {{ post.pub_date|date:"d E Y" }} | 
-            Категория: {{ post.category.title }}
+            Категория: {{ post.category.title }} ({{ post.category.slug }})
+            Местоположение: {{ post.location.name }}
           </p>
         </div>
       </article>
