@@ -1,15 +1,14 @@
-{% load static %}
- 
-{% include "head.html" %}
-<body>	   
-{% include "header.html" %}
+{% extends "base.html" %}
+{% block title %}
+  Публикации в категории «{{ category.title }}»
+{% endblock %}
+{% block content %}
+<h1>Публикации в категории «{{ category.title }}»</h1>
+<p class="mb-5">{{ category.description }}</p>
+{% for post in post_list %}
+  <article class="mb-5">  
+    {% include "post_card.html" %}
+  </article>   
+{% endfor %}
 
-    <main>
-        <div class="container py-5">
-            <h1>Публикации в категории {{ category_slug }}</h1>   
-        </div>
-    </main>
-
-{% include "footer.html" %}
-</body>
-</html>
+{% endblock %}
