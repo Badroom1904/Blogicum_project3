@@ -4,10 +4,8 @@ from django.contrib.auth import get_user_model
 
 
 class Category(models.Model):
-    """
-    Модель для представления тематической категории публикаций.
+    """Модель для представления тематической категории публикаций."""
 
-    """
     title = models.CharField(max_length=256, verbose_name='Заголовок')
     description = models.TextField(verbose_name='Описание')
     slug = models.SlugField(unique=True, verbose_name='Идентификатор',
@@ -23,16 +21,14 @@ class Category(models.Model):
 
     class Meta:
         """Метаданные модели Category."""
+
         verbose_name = 'категория'
         verbose_name_plural = 'Категории'
 
 
 class Location(models.Model):
-    """
-    Модель для представления географического местоположения публикации.
+    """ Модель для представления географического местоположения публикации. """
 
-
-    """
     name = models.CharField(max_length=256, verbose_name='Место')
     is_published = models.BooleanField(default=True,
                                        verbose_name='Опубликовано')
@@ -41,6 +37,7 @@ class Location(models.Model):
 
     class Meta:
         """Метаданные модели Location."""
+
         verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
 
@@ -49,10 +46,7 @@ User = get_user_model()
 
 
 class Post(models.Model):
-    """
-    Модель для представления публикации (поста) в блоге.
-
-    """
+    """ Модель для представления публикации (поста) в блоге. """
 
     title = models.CharField(max_length=256, verbose_name='Заголовок')
     text = models.TextField(verbose_name='Текст')
@@ -84,5 +78,6 @@ class Post(models.Model):
 
     class Meta:
         """Метаданные модели Post."""
+
         verbose_name = 'публикация'
         verbose_name_plural = 'Публикации'
