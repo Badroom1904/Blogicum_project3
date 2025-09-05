@@ -36,25 +36,15 @@ def post_detail(request, post_id):
 
 
 def category_posts(request, category_slug):
-    # Проверяем, что категория опубликована
-    category = get_object_or_404(
-        Category,
-        slug=category_slug,
-        is_published=True
-    )
-
-    # Получаем опубликованные посты этой категории
+    category = get_object_or_404(Category, slug=category_slug,
+                                 is_published=True)
     posts = Post.objects.filter(
         category=category,
-        pub_date__lte=timezone.now(),
-        is_published=True
-    )
+        is_published=True,
+        pub_date__lte=timezone.now()
+    ).select_related('location')  # ← Важно: подгружаем location
 
-    return render(
-        request,
-        'blog/category.html',
-        {
-            'category': category,
-            'posts': posts
-        }
-    )
+    return render(request, 'blog/category.html', {
+        'category': category,
+        'post_list': posts
+    })
