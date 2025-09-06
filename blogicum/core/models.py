@@ -2,10 +2,7 @@ from django.db import models
 
 
 class PublishedModel(models.Model):
-
-    """
-    Абстрактная базовая модель с полями is_published и created_at.
-    """
+    """Абстрактная базовая модель с полями is_published и created_at."""
 
     is_published = models.BooleanField(default=True,
                                        verbose_name='Опубликовано',
@@ -19,9 +16,8 @@ class PublishedModel(models.Model):
 
 
 class Clearpublished(models.Model):
-    """
-    Базовая абстрактная модель без help_text
-    """
+    """Базовая абстрактная модель без help_text"""
+
     is_published = models.BooleanField(default=True,
                                        verbose_name='Опубликовано')
     created_at = models.DateTimeField(auto_now_add=True,
