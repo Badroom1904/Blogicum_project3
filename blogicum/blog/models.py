@@ -7,7 +7,6 @@ MAX_LENGTH = 256
 
 
 class Category(PublishedModel):
-    """Модель  тематической категории публикаций."""
 
     title = models.CharField(max_length=MAX_LENGTH, verbose_name='Заголовок')
     description = models.TextField(verbose_name='Описание')
@@ -27,7 +26,6 @@ class Category(PublishedModel):
 
 
 class Location(Clearpublished):
-    """Модель географического местоположения публикации."""
 
     name = models.CharField(max_length=MAX_LENGTH,
                             verbose_name='Название места')
