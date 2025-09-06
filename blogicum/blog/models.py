@@ -34,7 +34,6 @@ class Location(Clearpublished):
 
     class Meta:
         """Метаданные модели Location."""
-
         verbose_name = 'местоположение'
         verbose_name_plural = 'Местоположения'
 
