@@ -3,13 +3,16 @@ from django.utils import timezone
 from .models import Post, Category
 
 
+BORDER_SHOW = 5
+
+
 def index(request):
     """Главная страница - 5 последних опубликованных постов"""
     posts = Post.objects.select_related('category').filter(
         pub_date__lte=timezone.now(),
         is_published=True,
         category__is_published=True
-    )[:5]
+    )[:BORDER_SHOW]
 
     return render(
         request,
